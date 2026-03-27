@@ -1,0 +1,24 @@
+- name: Configure Web Server
+  hosts: web
+  become: yes
+
+  tasks:
+    - name: Update packages
+      apt:
+        update_cache: yes
+
+    - name: Install Nginx
+      apt:
+        name: nginx
+        state: present
+
+    - name: Start Nginx
+      service:
+        name: nginx
+        state: started
+        enabled: yes
+
+    - name: Copy HTML file
+      copy:
+        src: ../app/index.html
+        dest: /var/www/html/index.html
